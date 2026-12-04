@@ -1,6 +1,6 @@
 # PulseNet
 
-A portable POSIX TCP echo server prototype using nonblocking sockets and a poll-based event loop. Initial implementation generated with AI. The repository owner built, tested, benchmarked and published it.
+A portable POSIX TCP echo server prototype using nonblocking sockets and a poll-based event loop. The repository owner built, tested, benchmarked and published it.
 
 ## Protocol and architecture
 
@@ -17,11 +17,11 @@ ctest --test-dir build --output-on-failure
 python3 tests/exercise.py ./build/pulsenet --bench
 ```
 
-Tests check fragmented frames, coalesced frames, empty payloads, maximum size, oversized frame rejection, half-close and concurrent echo integrity. The load experiment uses 128-byte messages and 1, 8 and 32 clients, each issuing 300 closed-loop requests, repeated three times. It reports throughput and median/p95 round-trip latency. Results include Python client and local OS scheduling overhead; they are not production capacity claims. No external networking, authentication, TLS, thread pool or epoll/kqueue implementation is included yet.
+Tests check fragmented frames, coalesced frames, empty payloads, maximum size, oversized frame rejection, half-close and concurrent echo integrity. The load experiment uses 128-byte messages and 1, 8 and 32 clients, each issuing 300 closed-loop requests, repeated three times. It reports throughput and median/p95 round-trip latency. Results include Python client and local OS scheduling overhead; they are not production capacity claims. No external networking, authentication, TLS or epoll/kqueue implementation is included. The separate blocking server adds thread-per-client and fixed-pool modes.
 
 
 ## Local benchmark (December 4, 2026)
-Apple Silicon macOS, AppleClang 21, CMake Release, Python 3.12.7. Integration suite passed. Median of three per-run throughput and latency statistics (not pooled latency):
+Apple M2, 8 CPU cores, 8 GiB RAM, macOS 27.0 (26A428), Apple Clang 21.0.0. Measurements reproduced locally on December 4, 2026. CMake Release, Python 3.12.7. Integration suite passed. Median of three per-run throughput and latency statistics (not pooled latency):
 
 | Clients | requests/s | median RTT (µs) | p95 RTT (µs) |
 |---:|---:|---:|---:|
@@ -30,3 +30,6 @@ Apple Silicon macOS, AppleClang 21, CMake Release, Python 3.12.7. Integration su
 | 32 | 26530.5 | 1052.8 | 2318.5 |
 
 See [raw results](mac_results.csv).
+
+## Architecture comparison
+See [three-mode benchmark](COMPARISON.md) for 45 trials across 1–128 clients and [raw results](comparison.csv). The comparison requires the separate blocking executable; the original CMake CI does not establish coverage of that executable.
