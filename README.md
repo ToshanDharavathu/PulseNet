@@ -1,6 +1,6 @@
 # PulseNet
 
-A portable POSIX TCP echo server prototype using nonblocking sockets and a poll-based event loop. Initial implementation generated with AI as a learning scaffold. The repository owner should document their own subsequent contributions and measurements separately.
+A portable POSIX TCP echo server prototype using nonblocking sockets and a poll-based event loop. Initial implementation generated with AI. The repository owner built, tested, benchmarked and published it.
 
 ## Protocol and architecture
 
@@ -19,6 +19,14 @@ python3 tests/exercise.py ./build/pulsenet --bench
 
 Tests check fragmented frames, coalesced frames, empty payloads, maximum size, oversized frame rejection, half-close and concurrent echo integrity. The load experiment uses 128-byte messages and 1, 8 and 32 clients, each issuing 300 closed-loop requests, repeated three times. It reports throughput and median/p95 round-trip latency. Results include Python client and local OS scheduling overhead; they are not production capacity claims. No external networking, authentication, TLS, thread pool or epoll/kqueue implementation is included yet.
 
-## Next engineering milestones
 
-Implement a blocking thread-per-client comparison, document equivalent workload conditions, test slow consumers and graceful draining, and compare event-loop scalability. Preserve attribution and record real contributions in ordinary commits.
+## Local benchmark (December 4, 2026)
+Apple Silicon macOS, AppleClang 21, CMake Release, Python 3.12.7. Integration suite passed. Median of three per-run throughput and latency statistics (not pooled latency):
+
+| Clients | requests/s | median RTT (µs) | p95 RTT (µs) |
+|---:|---:|---:|---:|
+| 1 | 33070.9 | 26.3 | 29.9 |
+| 8 | 29495.1 | 242.8 | 496.4 |
+| 32 | 26530.5 | 1052.8 | 2318.5 |
+
+See [raw results](mac_results.csv).
